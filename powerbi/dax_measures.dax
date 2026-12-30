@@ -1,0 +1,44 @@
+// DAX Measures — UCI Online Retail II Star Schema (_Measures)
+Gross Sales (£) =
+CALCULATE( SUM( fact_sales[line_value_gbp] ), fact_sales[transaction_type] = "Sale" )
+
+Cancellations (£) =
+CALCULATE( SUM( fact_sales[line_value_gbp] ), fact_sales[transaction_type] = "Cancellation" )
+
+Net Realized Revenue (£) =
+CALCULATE( SUM( fact_sales[line_value_gbp] ), fact_sales[transaction_type] IN { "Sale", "Cancellation" } )
+
+Cancellation Rate % =
+DIVIDE( ABS( [Cancellations (£)] ), [Gross Sales (£)], 0 )
+
+Sale Invoices =
+CALCULATE( DISTINCTCOUNT( fact_sales[invoice_no] ), fact_sales[transaction_type] = "Sale" )
+
+AOV (£) =
+DIVIDE( [Net Realized Revenue (£)], [Sale Invoices], 0 )
+
+Revenue PY (£) =
+CALCULATE( [Net Realized Revenue (£)], SAMEPERIODLASTYEAR( dim_date[full_date] ) )
+
+YoY Revenue Growth % =
+DIVIDE( [Net Realized Revenue (£)] - [Revenue PY (£)], [Revenue PY (£)], BLANK() )
+
+Ireland (EIRE) Revenue (£) =
+CALCULATE( [Net Realized Revenue (£)], dim_country[country_name] = "EIRE" )
+
+Ireland Share % =
+DIVIDE( [Ireland (EIRE) Revenue (£)], [Net Realized Revenue (£)], 0 )
+
+Registered Repeat Buyers =
+COUNTROWS(
+    FILTER(
+        CALCULATETABLE( VALUES( dim_customer[customer_key] ), dim_customer[is_registered] = 1 ),
+        CALCULATE( DISTINCTCOUNT( fact_sales[invoice_no] ), fact_sales[transaction_type] = "Sale" ) >= 2
+    )
+)
+
+Registered Buyers =
+CALCULATE( DISTINCTCOUNT( fact_sales[customer_key] ), dim_customer[is_registered] = 1, fact_sales[transaction_type] = "Sale" )
+
+Repeat Purchase Rate % =
+DIVIDE( [Registered Repeat Buyers], [Registered Buyers], 0 )
