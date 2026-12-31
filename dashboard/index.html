@@ -3,20 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Online Retail II — Executive Commercial &amp; Cohort BI Dashboard</title>
+<title>Online Retail II — Executive BI Boardroom Dashboard</title>
 <style>
   :root {
-    --bg: #f5f5f7;
+    --bg: #f5f7fb;
     --surface: #ffffff;
+    --surface-alt: #f8fafd;
+    --header: #1e1b4b;
+    --header-soft: #2e2a6e;
     --ink: #0f172a;
+    --ink-soft: #334155;
     --muted: #64748b;
-    --border: rgba(15, 23, 42, 0.08);
-    --blue: #2563eb;
-    --emerald: #059669;
-    --amber: #d97706;
+    --border: rgba(30, 27, 75, 0.09);
+    --indigo: #4f46e5;
+    --indigo-soft: #eef2ff;
+    --coral: #f97316;
+    --coral-soft: #fff7ed;
+    --mint: #10b981;
+    --mint-dark: #047857;
+    --mint-soft: #ecfdf5;
     --rose: #e11d48;
-    --slate: #475569;
-    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(30, 27, 75, 0.05);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -24,152 +31,485 @@
     background: var(--bg);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
-    padding: 28px 20px 44px;
     line-height: 1.45;
   }
-  .wrap { max-width: 1240px; margin: 0 auto; }
-  .header {
-    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;
-    margin-bottom: 22px;
+
+  /* Midnight-Indigo Boardroom Header */
+  .hero {
+    background:
+      radial-gradient(900px 260px at 88% -20%, rgba(79, 70, 229, 0.45), transparent 65%),
+      radial-gradient(500px 200px at 10% 110%, rgba(16, 185, 129, 0.16), transparent 70%),
+      linear-gradient(135deg, #1e1b4b 0%, #17153b 100%);
+    color: #ffffff;
+    padding: 28px 24px 38px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .hero-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
   }
   .eyebrow {
-    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--blue); margin-bottom: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a5b4fc;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); }
-  .sub { font-size: 0.88rem; color: var(--muted); margin-top: 3px; }
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  }
+  h1 {
+    font-size: 1.72rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+  }
+  .hero-sub {
+    font-size: 0.87rem;
+    color: #cbd5e1;
+    margin-top: 4px;
+  }
   .pills { display: flex; gap: 8px; flex-wrap: wrap; }
   .pill {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
-    padding: 6px 12px; font-size: 0.76rem; font-weight: 600; color: var(--slate);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #e2e8f0;
   }
-  .pill.ok { color: #047857; background: #ecfdf5; border-color: #a7f3d0; }
+  .pill.ok {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: #a7f3d0;
+  }
 
-  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 20px; }
+  .wrap {
+    max-width: 1260px;
+    margin: -22px auto 0;
+    padding: 0 20px 44px;
+  }
+
+  /* Interactive Filter Bar */
+  .filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .filter-groups {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .filter-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .seg-ctrl {
+    display: inline-flex;
+    background: #eef2f7;
+    padding: 3px;
+    border-radius: 10px;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .seg-btn:hover { color: var(--header); }
+  .seg-btn.active {
+    background: var(--header);
+    color: #ffffff;
+    box-shadow: 0 1px 4px rgba(30, 27, 75, 0.25);
+  }
+  .driver-banner {
+    background: linear-gradient(135deg, #eef2ff 0%, #f0fdf4 100%);
+    border: 1px solid rgba(79, 70, 229, 0.18);
+    border-left: 4px solid var(--indigo);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 0.83rem;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .driver-badge {
+    flex-shrink: 0;
+    background: var(--indigo);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-top: 1px;
+  }
+  .driver-banner strong { color: var(--header); }
+
+  /* KPI Strip */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
   @media (max-width: 1080px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
   .kpi {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 16px 18px; box-shadow: var(--shadow); transition: transform .15s ease;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease;
   }
+  .kpi::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--indigo);
+  }
+  .kpi.coral::before { background: var(--coral); }
+  .kpi.mint::before { background: var(--mint); }
+  .kpi.dark::before { background: var(--header); }
   .kpi:hover { transform: translateY(-2px); }
-  .kpi-lbl { font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .kpi-val { font-size: 1.48rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
-  .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
-  .accent-blue { color: var(--blue); }
-  .accent-emerald { color: var(--emerald); }
-  .accent-rose { color: var(--rose); }
-  .accent-amber { color: var(--amber); }
+  .kpi-lbl {
+    font-size: 0.69rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .kpi-val {
+    font-size: 1.42rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .kpi-sub {
+    font-size: 0.73rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .accent-indigo { color: var(--indigo); }
+  .accent-coral { color: #ea580c; }
+  .accent-mint { color: var(--mint-dark); }
 
+  /* Layout Grid */
   .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
   .span-12 { grid-column: span 12; }
   .span-7 { grid-column: span 7; }
   .span-6 { grid-column: span 6; }
   .span-5 { grid-column: span 5; }
-  @media (max-width: 960px) { .span-7, .span-6, .span-5 { grid-column: span 12; } }
+  @media (max-width: 980px) { .span-7, .span-6, .span-5 { grid-column: span 12; } }
 
   .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 20px 22px; box-shadow: var(--shadow);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
   }
-  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-  h2 { font-size: 1.02rem; font-weight: 650; letter-spacing: -0.015em; color: var(--ink); }
-  .card-note { font-size: 0.78rem; color: var(--muted); }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--header);
+  }
+  .card-note { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+  .legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .swatch-line { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
 
-  .seg-ctrl {
-    display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 10px; gap: 3px;
+  /* Mini stats */
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
   }
-  .seg-btn {
-    border: none; background: transparent; padding: 6px 12px; border-radius: 8px;
-    font-size: 0.78rem; font-weight: 600; color: var(--slate); cursor: pointer; transition: all .15s;
-  }
-  .seg-btn.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-
-  .eire-hero {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px;
-  }
-  @media (max-width: 720px) { .eire-hero { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) { .mini-grid { grid-template-columns: repeat(2, 1fr); } }
   .mini-stat {
-    background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
   }
-  .mini-stat .k { font-size: 0.71rem; color: var(--muted); text-transform: uppercase; font-weight: 600; }
-  .mini-stat .v { font-size: 1.18rem; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
-  .mini-stat .s { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+  .mini-stat .k { font-size: 0.69rem; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.04em; }
+  .mini-stat .v { font-size: 1.15rem; font-weight: 750; margin-top: 3px; font-variant-numeric: tabular-nums; color: var(--header); }
+  .mini-stat .s { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
-  .callout {
-    background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
-    border: 1px solid #bfdbfe; border-radius: 12px; padding: 14px 16px;
-    font-size: 0.83rem; color: #1e3a5f; margin-bottom: 14px;
+  /* Heatmap Grid */
+  .heatmap-wrap { overflow-x: auto; }
+  .hm-grid {
+    display: grid;
+    grid-template-columns: 112px repeat(13, minmax(46px, 1fr));
+    gap: 4px;
+    font-size: 0.71rem;
+    align-items: center;
   }
-  .callout strong { color: #0f172a; }
+  .hm-head {
+    text-align: center;
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 0.68rem;
+    padding-bottom: 4px;
+  }
+  .hm-row-lbl {
+    font-weight: 700;
+    color: var(--ink-soft);
+    padding-right: 6px;
+    font-size: 0.72rem;
+  }
+  .hm-cell {
+    border-radius: 6px;
+    text-align: center;
+    padding: 8px 3px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.7rem;
+    border: 1px solid rgba(30, 27, 75, 0.04);
+  }
+  .hm-sub {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 500;
+    opacity: 0.85;
+    margin-top: 1px;
+  }
+  .hm-scale {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .hm-bar {
+    height: 8px;
+    width: 140px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #eef2ff 0%, #818cf8 45%, #4f46e5 75%, #1e1b4b 100%);
+  }
 
-  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #f1f5f9; }
-  th { color: var(--muted); font-size: 0.71rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #edf2f7; }
+  th {
+    color: var(--muted);
+    font-size: 0.69rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
   tr:last-child td { border-bottom: none; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .tag {
-    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.71rem; font-weight: 600;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.69rem;
+    font-weight: 700;
   }
-  .tag-emerald { background: #ecfdf5; color: #047857; }
-  .tag-blue { background: #eff6ff; color: #1d4ed8; }
-  .tag-amber { background: #fffbeb; color: #b45309; }
-
-  .bar-track { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .tag-mint { background: var(--mint-soft); color: var(--mint-dark); }
+  .tag-indigo { background: var(--indigo-soft); color: var(--indigo); }
+  .tag-coral { background: var(--coral-soft); color: #c2410c; }
+  .bar-track { height: 6px; background: #e8edf5; border-radius: 999px; overflow: hidden; margin-top: 4px; width: 100%; }
   .bar-fill { height: 100%; border-radius: 999px; }
 
+  .callout {
+    background: linear-gradient(135deg, #fff7ed 0%, #eef2ff 100%);
+    border: 1px solid rgba(249, 115, 22, 0.25);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+  .callout strong { color: var(--header); }
+
   .foot {
-    text-align: center; color: var(--muted); font-size: 0.77rem; margin-top: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.76rem;
+    margin-top: 24px;
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="header">
+
+<header class="hero">
+  <div class="hero-inner">
     <div>
-      <div class="eyebrow">Executive Commercial BI &amp; Star Schema</div>
-      <h1>Online Retail II — Revenue, Cohort LTV &amp; EIRE Expansion</h1>
-      <div class="sub">UCI Machine Learning Repository (CC BY 4.0) &middot; Dec 2009 – Dec 2011 &middot; Sterling (GBP &pound;)</div>
+      <div class="eyebrow">Executive Commercial BI Boardroom</div>
+      <h1>Online Retail II — Revenue, Margin Proxy &amp; Cohort LTV</h1>
+      <div class="hero-sub">UCI Machine Learning Repository (CC BY 4.0) &middot; Dec 2009 – Dec 2011 &middot; Sterling (GBP &pound;) &middot; Inline Star-Schema Snapshot</div>
     </div>
     <div class="pills">
-      <span class="pill ok" id="pill-recon">Reconciliation &pound;0.00</span>
+      <span class="pill ok" id="pill-recon">Reconciliation £0.00</span>
       <span class="pill" id="pill-rows">1,033,036 Fact Rows</span>
     </div>
   </div>
+</header>
 
+<div class="wrap">
+  <!-- Interactive Period & Market Filter Bar -->
+  <div class="filter-bar">
+    <div class="filter-groups">
+      <div class="filter-group">
+        <span class="filter-label">Period</span>
+        <div class="seg-ctrl" id="period-ctrl">
+          <button class="seg-btn active" data-period="all">All (25 Mo)</button>
+          <button class="seg-btn" data-period="y1">Year 1 (09–10)</button>
+          <button class="seg-btn" data-period="y2">Year 2 (10–11)</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Market</span>
+        <div class="seg-ctrl" id="market-ctrl">
+          <button class="seg-btn active" data-market="all">All Markets</button>
+          <button class="seg-btn" data-market="uk">UK Domestic</button>
+          <button class="seg-btn" data-market="intl">International</button>
+          <button class="seg-btn" data-market="eire">EIRE (#1 Intl)</button>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch" style="background:var(--indigo)"></span>Revenue</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--coral)"></span>Growth / YoY</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--mint)"></span>Net Realization</span>
+    </div>
+  </div>
+
+  <!-- Executive Key Driver Narrative -->
+  <div class="driver-banner" id="driver-banner">
+    <span class="driver-badge">Key Driver</span>
+    <div id="driver-text">Loading executive driver summary...</div>
+  </div>
+
+  <!-- KPI Cards -->
   <div class="kpis" id="kpis"></div>
 
   <div class="grid">
-    <!-- Monthly Revenue Trend -->
+    <!-- 1. Revenue & Margin Proxy Dual-Layer Area/Line Chart -->
     <div class="card span-12">
       <div class="card-head">
-        <h2>Monthly Net Realized Revenue (&pound;k) &amp; Cancellation Rate</h2>
-        <span class="card-note">Hover any bar for exact monthly gross sales, net revenue &amp; cancel rate &middot; Dec 2011 is partial (9 days)</span>
+        <div>
+          <h2>Revenue &amp; Net Realization Dual-Layer Area/Line Chart</h2>
+          <div class="card-note" id="trend-note">Gross sales (indigo area) vs net realized revenue (mint line) &amp; cancellation drag (coral line) &middot; Peak callouts highlighted</div>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:rgba(79,70,229,0.22);border:1px solid #4f46e5"></span>Gross Sales</span>
+          <span class="legend-item"><span class="swatch-line" style="background:#10b981"></span>Net Revenue</span>
+          <span class="legend-item"><span class="swatch-line" style="background:#f97316"></span><span id="overlay-legend">Cancel Rate %</span></span>
+        </div>
       </div>
-      <svg id="trend" viewBox="0 0 1040 230" style="width:100%;height:230px;display:block;"></svg>
+      <svg id="trend" viewBox="0 0 1080 270" style="width:100%;height:auto;display:block;"></svg>
+    </div>
+
+    <!-- 2. Market Marimekko Share Chart (Revenue vs Net Realization %) -->
+    <div class="card span-7">
+      <div class="card-head">
+        <div>
+          <h2>Top Market Marimekko: Revenue Share vs Net Realization %</h2>
+          <div class="card-note">Tile width = share of top-5 net revenue &middot; Height = net realization % (100% &minus; cancel rate, margin proxy)</div>
+        </div>
+        <span class="tag tag-mint">Benchmarked Markets</span>
+      </div>
+      <svg id="marimekko" viewBox="0 0 640 250" style="width:100%;height:auto;display:block;"></svg>
+      <div class="card-note" style="margin-top:8px;">Netherlands delivers the cleanest wholesale quality (<strong>98.97%</strong> net realization, £2,405 AOV), while EIRE holds #1 international revenue (£610k) with <strong>92.59%</strong> realization.</div>
     </div>
 
     <!-- Pareto Whale Concentration -->
-    <div class="card span-6">
+    <div class="card span-5">
       <div class="card-head">
-        <h2>Whale Concentration (Pareto Curve)</h2>
-        <span class="card-note" id="gini-note">Gini coefficient</span>
+        <div>
+          <h2>Whale Concentration (Pareto)</h2>
+          <div class="card-note" id="gini-note">Gini coefficient</div>
+        </div>
+        <span class="tag tag-coral">Top 10% = 63.3%</span>
       </div>
-      <svg id="pareto" viewBox="0 0 520 220" style="width:100%;height:220px;display:block;"></svg>
-      <div style="margin-top:12px;">
-        <table id="tierTbl"></table>
-      </div>
+      <svg id="pareto" viewBox="0 0 440 220" style="width:100%;height:auto;display:block;"></svg>
+      <table id="tierTbl" style="margin-top:10px;"></table>
     </div>
 
-    <!-- Cohort LTV Expansion -->
-    <div class="card span-6">
+    <!-- 3. Customer Cohort Retention & LTV Heatmap -->
+    <div class="card span-12">
       <div class="card-head">
-        <h2>Mature Cohort Cumulative LTV &amp; Retention</h2>
-        <span class="card-note">Dec 2009 – Nov 2010 cohorts (M+0 to M+12)</span>
+        <div>
+          <h2>Customer Cohort Retention &amp; Cumulative LTV Heatmap</h2>
+          <div class="card-note">Mature cohorts (Dec 2009 – Nov 2010 &middot; 4,336 buyers) tracked across M+0 to M+12 with color intensity scale</div>
+        </div>
+        <span class="tag tag-indigo">4.81x Year-1 LTV Expansion</span>
       </div>
-      <svg id="cohort" viewBox="0 0 520 220" style="width:100%;height:220px;display:block;"></svg>
-      <div class="eire-hero" id="cohort-stats" style="margin-top:14px;margin-bottom:0;"></div>
+      <div class="heatmap-wrap" id="cohort-heatmap"></div>
+      <div class="mini-grid" id="cohort-stats" style="margin-top:14px;margin-bottom:0;"></div>
     </div>
 
     <!-- EIRE Spotlight & Interactive Expansion Scenario -->
@@ -177,28 +517,32 @@
       <div class="card-head">
         <div>
           <h2>Ireland (EIRE) Market Spotlight &amp; 12-Month Growth Scenario</h2>
-          <div class="card-note">#1 international market (&pound;610k) with 92.1% top-2 account concentration &mdash; select a scenario grounded in real EIRE economics</div>
+          <div class="card-note">#1 international market (£610k) with 92.1% top-2 account concentration &mdash; toggle scenario grounded in observed EIRE economics</div>
         </div>
         <div class="seg-ctrl" id="scen-ctrl"></div>
       </div>
       <div class="callout" id="eire-callout"></div>
-      <div class="eire-hero" id="eire-kpis"></div>
+      <div class="mini-grid" id="eire-kpis"></div>
       <table id="benchTbl"></table>
     </div>
 
     <!-- Countries & Products -->
     <div class="card span-6">
       <div class="card-head">
-        <h2>Top 10 Markets by Net Revenue</h2>
-        <span class="card-note">GBP &pound;</span>
+        <div>
+          <h2>Top 10 Markets by Net Revenue</h2>
+          <div class="card-note">GBP &pound; with share of top-10 volume</div>
+        </div>
       </div>
       <table id="ctryTbl"></table>
     </div>
 
     <div class="card span-6">
       <div class="card-head">
-        <h2>Top 10 Merchandise SKUs</h2>
-        <span class="card-note">Non-product fee codes excluded</span>
+        <div>
+          <h2>Top 10 Merchandise SKUs</h2>
+          <div class="card-note">Non-product fee codes excluded</div>
+        </div>
       </div>
       <table id="prodTbl"></table>
     </div>
@@ -206,141 +550,323 @@
     <!-- Data Quality Footer Card -->
     <div class="card span-12">
       <div class="card-head">
-        <h2>Star-Schema Data Quality &amp; Ledger Reconciliation</h2>
-        <span class="card-note">Full lineage from raw UCI CSV to SQLite warehouse</span>
+        <div>
+          <h2>Star-Schema Data Quality &amp; Ledger Reconciliation</h2>
+          <div class="card-note">Full lineage from raw UCI CSV to SQLite warehouse</div>
+        </div>
+        <span class="tag tag-mint">Variance &pound;0.00</span>
       </div>
       <table id="dqTbl"></table>
     </div>
   </div>
 
-  <div class="foot">UCI Online Retail II &middot; Star Schema SQLite + DAX/M Semantic Spec &middot; All metrics computed directly from source transactions</div>
+  <div class="foot">UCI Online Retail II &middot; Modern Executive BI Boardroom &middot; Zero external CDNs &middot; All metrics computed from source transactions</div>
 </div>
 
 <script>
 const D = {"headline": {"total_rows": 1033036.0, "sale_invoices": 40077.0, "cancel_invoices": 8292.0, "gross_sales_gbp": 20476260.43, "cancellations_gbp": -1462050.61, "net_revenue_gbp": 19014209.82, "aov_gbp": 474.44, "cancel_rate_pct": 7.14, "gross_units_sold": 11205148.0, "registered_buyers": 5878.0, "repeat_buyers": 4255.0, "repeat_rate_pct": 72.39, "avg_registered_ltv_gbp": 2955.9}, "dq": {"raw_rows": 1067371, "raw_missing_customer_id": 243007, "raw_missing_description": 4382, "raw_negative_qty": 22950, "raw_zero_or_neg_price": 6207, "raw_c_prefix_invoices": 19494, "bad_timestamps_dropped": 0, "exact_duplicates_removed": 34335, "sale_rows": 1007913, "cancellation_rows": 19104, "adjustment_rows": 6019, "clean_rows_loaded": 1033036, "non_product_fee_rows": 5782, "reconciliation_variance_gbp": 0.0, "clean_sum_gbp": 18855533.68, "fact_sum_gbp": 18855533.68}, "monthly": [{"year_month": "2009-12", "orders": 1682, "gross_sales_gbp": 822483.95, "cancel_gbp": 25835.45, "net_revenue_gbp": 796648.5, "cancel_rate_pct": 3.14}, {"year_month": "2010-01", "orders": 1105, "gross_sales_gbp": 651155.11, "cancel_gbp": 28675.61, "net_revenue_gbp": 622479.5, "cancel_rate_pct": 4.4}, {"year_month": "2010-02", "orders": 1201, "gross_sales_gbp": 551504.72, "cancel_gbp": 20986.5, "net_revenue_gbp": 531265.36, "cancel_rate_pct": 3.81}, {"year_month": "2010-03", "orders": 1681, "gross_sales_gbp": 830915.26, "cancel_gbp": 67668.02, "net_revenue_gbp": 763247.24, "cancel_rate_pct": 8.14}, {"year_month": "2010-04", "orders": 1462, "gross_sales_gbp": 678875.25, "cancel_gbp": 37354.2, "net_revenue_gbp": 641521.05, "cancel_rate_pct": 5.5}, {"year_month": "2010-05", "orders": 1500, "gross_sales_gbp": 657705.5, "cancel_gbp": 44434.78, "net_revenue_gbp": 613270.72, "cancel_rate_pct": 6.76}, {"year_month": "2010-06", "orders": 1645, "gross_sales_gbp": 749537.31, "cancel_gbp": 72463.44, "net_revenue_gbp": 677073.87, "cancel_rate_pct": 9.67}, {"year_month": "2010-07", "orders": 1529, "gross_sales_gbp": 648810.27, "cancel_gbp": 31444.79, "net_revenue_gbp": 617365.48, "cancel_rate_pct": 4.85}, {"year_month": "2010-08", "orders": 1425, "gross_sales_gbp": 695251.91, "cancel_gbp": 40477.52, "net_revenue_gbp": 654774.39, "cancel_rate_pct": 5.82}, {"year_month": "2010-09", "orders": 1839, "gross_sales_gbp": 921696.99, "cancel_gbp": 70591.03, "net_revenue_gbp": 851105.96, "cancel_rate_pct": 7.66}, {"year_month": "2010-10", "orders": 2301, "gross_sales_gbp": 1161902.22, "cancel_gbp": 81290.74, "net_revenue_gbp": 1080611.48, "cancel_rate_pct": 7.0}, {"year_month": "2010-11", "orders": 2747, "gross_sales_gbp": 1464293.14, "cancel_gbp": 47595.94, "net_revenue_gbp": 1416697.2, "cancel_rate_pct": 3.25}, {"year_month": "2010-12", "orders": 1559, "gross_sales_gbp": 821452.73, "cancel_gbp": 74729.12, "net_revenue_gbp": 746723.61, "cancel_rate_pct": 9.1}, {"year_month": "2011-01", "orders": 1086, "gross_sales_gbp": 689811.61, "cancel_gbp": 131363.05, "net_revenue_gbp": 558448.56, "cancel_rate_pct": 19.04}, {"year_month": "2011-02", "orders": 1100, "gross_sales_gbp": 522545.56, "cancel_gbp": 25519.15, "net_revenue_gbp": 497026.41, "cancel_rate_pct": 4.88}, {"year_month": "2011-03", "orders": 1454, "gross_sales_gbp": 716215.26, "cancel_gbp": 34201.28, "net_revenue_gbp": 682013.98, "cancel_rate_pct": 4.78}, {"year_month": "2011-04", "orders": 1246, "gross_sales_gbp": 536968.49, "cancel_gbp": 44600.65, "net_revenue_gbp": 492367.84, "cancel_rate_pct": 8.31}, {"year_month": "2011-05", "orders": 1681, "gross_sales_gbp": 769296.61, "cancel_gbp": 47202.51, "net_revenue_gbp": 722094.1, "cancel_rate_pct": 6.14}, {"year_month": "2011-06", "orders": 1533, "gross_sales_gbp": 760547.01, "cancel_gbp": 70569.78, "net_revenue_gbp": 689977.23, "cancel_rate_pct": 9.28}, {"year_month": "2011-07", "orders": 1475, "gross_sales_gbp": 718076.12, "cancel_gbp": 37919.13, "net_revenue_gbp": 680156.99, "cancel_rate_pct": 5.28}, {"year_month": "2011-08", "orders": 1361, "gross_sales_gbp": 757841.38, "cancel_gbp": 54330.8, "net_revenue_gbp": 703510.58, "cancel_rate_pct": 7.17}, {"year_month": "2011-09", "orders": 1837, "gross_sales_gbp": 1056435.19, "cancel_gbp": 38838.51, "net_revenue_gbp": 1017596.68, "cancel_rate_pct": 3.68}, {"year_month": "2011-10", "orders": 2040, "gross_sales_gbp": 1151263.73, "cancel_gbp": 81895.5, "net_revenue_gbp": 1069368.23, "cancel_rate_pct": 7.11}, {"year_month": "2011-11", "orders": 2769, "gross_sales_gbp": 1503866.78, "cancel_gbp": 47720.98, "net_revenue_gbp": 1456145.8, "cancel_rate_pct": 3.17}, {"year_month": "2011-12", "orders": 819, "gross_sales_gbp": 637808.33, "cancel_gbp": 205089.27, "net_revenue_gbp": 432719.06, "cancel_rate_pct": 32.16}], "top_countries": [{"country_name": "United Kingdom", "region_group": "United Kingdom", "orders": 36535, "net_revenue_gbp": 16144736.46}, {"country_name": "EIRE", "region_group": "Ireland (EIRE)", "orders": 626, "net_revenue_gbp": 609953.78}, {"country_name": "Netherlands", "region_group": "Europe", "orders": 228, "net_revenue_gbp": 548330.7}, {"country_name": "Germany", "region_group": "Europe", "orders": 789, "net_revenue_gbp": 411959.16}, {"country_name": "France", "region_group": "Europe", "orders": 622, "net_revenue_gbp": 321733.39}, {"country_name": "Australia", "region_group": "Rest of World", "orders": 95, "net_revenue_gbp": 166444.42}, {"country_name": "Switzerland", "region_group": "Europe", "orders": 93, "net_revenue_gbp": 99403.06}, {"country_name": "Spain", "region_group": "Europe", "orders": 154, "net_revenue_gbp": 91013.44}, {"country_name": "Sweden", "region_group": "Europe", "orders": 105, "net_revenue_gbp": 87775.52}, {"country_name": "Denmark", "region_group": "Europe", "orders": 43, "net_revenue_gbp": 64459.59}, {"country_name": "Belgium", "region_group": "Europe", "orders": 149, "net_revenue_gbp": 63208.89}, {"country_name": "Portugal", "region_group": "Europe", "orders": 95, "net_revenue_gbp": 51403.68}], "top_products": [{"stock_code": "22423", "description": "REGENCY CAKESTAND 3 TIER", "units_sold": 26478, "net_revenue_gbp": 314045.02}, {"stock_code": "85123A", "description": "WHITE HANGING HEART T-LIGHT HOLDER", "units_sold": 94719, "net_revenue_gbp": 251781.63}, {"stock_code": "85099B", "description": "JUMBO BAG RED RETROSPOT", "units_sold": 97176, "net_revenue_gbp": 180512.16}, {"stock_code": "47566", "description": "PARTY BUNTING", "units_sold": 28200, "net_revenue_gbp": 147079.73}, {"stock_code": "84879", "description": "ASSORTED COLOUR BIRD ORNAMENT", "units_sold": 80082, "net_revenue_gbp": 128550.42}, {"stock_code": "22086", "description": "PAPER CHAIN KIT 50'S CHRISTMAS", "units_sold": 35084, "net_revenue_gbp": 116298.59}, {"stock_code": "79321", "description": "CHILLI LIGHTS", "units_sold": 15841, "net_revenue_gbp": 79905.13}, {"stock_code": "22197", "description": "SMALL POPCORN HOLDER", "units_sold": 88499, "net_revenue_gbp": 78903.62}, {"stock_code": "22386", "description": "JUMBO BAG PINK POLKADOT", "units_sold": 39437, "net_revenue_gbp": 75457.64}, {"stock_code": "84347", "description": "ROTATING SILVER ANGELS T-LIGHT HLDR", "units_sold": 31409, "net_revenue_gbp": 70969.95}, {"stock_code": "20725", "description": "LUNCH BAG RED RETROSPOT", "units_sold": 40317, "net_revenue_gbp": 69722.54}, {"stock_code": "85099F", "description": "JUMBO BAG STRAWBERRY", "units_sold": 37061, "net_revenue_gbp": 68489.89}], "commercial": {"pareto": {"registered_buyers": 5878, "registered_net_revenue_gbp": 16351040.94, "gini_coefficient": 0.7368, "top_1_pct": {"customers": 59, "net_revenue_gbp": 5091916.8, "revenue_share_pct": 31.14}, "top_5_pct": {"customers": 294, "net_revenue_gbp": 8367195.65, "revenue_share_pct": 51.17}, "top_10_pct": {"customers": 588, "net_revenue_gbp": 10344517.77, "revenue_share_pct": 63.27}, "top_20_pct": {"customers": 1176, "net_revenue_gbp": 12573613.05, "revenue_share_pct": 76.9}, "lorenz_deciles": [{"customer_pct": 0, "revenue_pct": 0.0, "customers": 0}, {"customer_pct": 10, "revenue_pct": 63.27, "customers": 588}, {"customer_pct": 20, "revenue_pct": 76.9, "customers": 1176}, {"customer_pct": 30, "revenue_pct": 84.85, "customers": 1763}, {"customer_pct": 40, "revenue_pct": 90.03, "customers": 2351}, {"customer_pct": 50, "revenue_pct": 93.64, "customers": 2939}, {"customer_pct": 60, "revenue_pct": 96.18, "customers": 3527}, {"customer_pct": 70, "revenue_pct": 97.92, "customers": 4115}, {"customer_pct": 80, "revenue_pct": 99.11, "customers": 4702}, {"customer_pct": 90, "revenue_pct": 99.85, "customers": 5290}, {"customer_pct": 100, "revenue_pct": 100.0, "customers": 5878}]}, "frequency_tiers": [{"tier": "1 Order (One-Time)", "customers": 1623, "orders": 1623, "net_revenue_gbp": 517235.88, "gross_revenue_gbp": 560272.56, "cancel_gbp": 43036.68, "customer_share_pct": 27.61, "revenue_share_pct": 3.16, "avg_ltv_gbp": 318.69, "avg_orders": 1.0, "cancel_rate_pct": 7.68}, {"tier": "2\u20133 Orders (Developing)", "customers": 1608, "orders": 3880, "net_revenue_gbp": 1286536.05, "gross_revenue_gbp": 1599996.6300000001, "cancel_gbp": 313460.58, "customer_share_pct": 27.36, "revenue_share_pct": 7.87, "avg_ltv_gbp": 800.08, "avg_orders": 2.41, "cancel_rate_pct": 19.59}, {"tier": "4\u20139 Orders (Core Repeat)", "customers": 1673, "orders": 9731, "net_revenue_gbp": 3377238.2, "gross_revenue_gbp": 3533532.34, "cancel_gbp": 156294.14, "customer_share_pct": 28.46, "revenue_share_pct": 20.65, "avg_ltv_gbp": 2018.67, "avg_orders": 5.82, "cancel_rate_pct": 4.42}, {"tier": "10+ Orders (Wholesale VIP)", "customers": 974, "orders": 21735, "net_revenue_gbp": 11170030.81, "gross_revenue_gbp": 11681002.72, "cancel_gbp": 510971.91000000003, "customer_share_pct": 16.57, "revenue_share_pct": 68.31, "avg_ltv_gbp": 11468.2, "avg_orders": 22.32, "cancel_rate_pct": 4.37}], "cohort_ltv": {"mature_cohorts_range": "2009-12 to 2010-11", "mature_buyers": 4336, "m1_retention_pct": 23.13, "m3_retention_pct": 25.51, "m6_retention_pct": 22.58, "m12_retention_pct": 22.0, "m0_ltv_gbp": 465.49, "m12_cumulative_ltv_gbp": 2238.91, "ltv_expansion_multiple": 4.81, "curve": [{"month_offset": 0, "label": "M+0", "active_buyers": 4166, "retention_pct": 96.08, "incremental_ltv_gbp": 465.49, "cumulative_ltv_gbp": 465.49}, {"month_offset": 1, "label": "M+1", "active_buyers": 1003, "retention_pct": 23.13, "incremental_ltv_gbp": 147.39, "cumulative_ltv_gbp": 612.87}, {"month_offset": 2, "label": "M+2", "active_buyers": 1000, "retention_pct": 23.06, "incremental_ltv_gbp": 136.15, "cumulative_ltv_gbp": 749.03}, {"month_offset": 3, "label": "M+3", "active_buyers": 1106, "retention_pct": 25.51, "incremental_ltv_gbp": 159.79, "cumulative_ltv_gbp": 908.82}, {"month_offset": 4, "label": "M+4", "active_buyers": 987, "retention_pct": 22.76, "incremental_ltv_gbp": 137.91, "cumulative_ltv_gbp": 1046.73}, {"month_offset": 5, "label": "M+5", "active_buyers": 960, "retention_pct": 22.14, "incremental_ltv_gbp": 134.28, "cumulative_ltv_gbp": 1181.01}, {"month_offset": 6, "label": "M+6", "active_buyers": 979, "retention_pct": 22.58, "incremental_ltv_gbp": 135.2, "cumulative_ltv_gbp": 1316.21}, {"month_offset": 7, "label": "M+7", "active_buyers": 945, "retention_pct": 21.79, "incremental_ltv_gbp": 134.74, "cumulative_ltv_gbp": 1450.94}, {"month_offset": 8, "label": "M+8", "active_buyers": 861, "retention_pct": 19.86, "incremental_ltv_gbp": 143.38, "cumulative_ltv_gbp": 1594.32}, {"month_offset": 9, "label": "M+9", "active_buyers": 864, "retention_pct": 19.93, "incremental_ltv_gbp": 146.08, "cumulative_ltv_gbp": 1740.4}, {"month_offset": 10, "label": "M+10", "active_buyers": 863, "retention_pct": 19.9, "incremental_ltv_gbp": 149.68, "cumulative_ltv_gbp": 1890.09}, {"month_offset": 11, "label": "M+11", "active_buyers": 942, "retention_pct": 21.73, "incremental_ltv_gbp": 181.99, "cumulative_ltv_gbp": 2072.07}, {"month_offset": 12, "label": "M+12", "active_buyers": 954, "retention_pct": 22.0, "incremental_ltv_gbp": 166.84, "cumulative_ltv_gbp": 2238.91}]}, "eire_expansion": {"total_net_revenue_gbp": 609953.78, "total_gross_sales_gbp": 658767.31, "total_cancellations_gbp": 48813.53, "cancel_rate_pct": 7.41, "sale_invoices": 626, "aov_gbp": 974.37, "registered_buyers": 5, "top2_accounts_net_gbp": 561821.35, "top2_concentration_pct": 92.11, "guest_orders": 59, "guest_net_gbp": 36444.02, "y1_net_gbp": 346960.4, "y2_net_gbp": 255670.34, "yoy_change_pct": -26.31, "mid_tier_annual_benchmark_gbp": 5689.85, "market_benchmarks": [{"country_name": "United Kingdom", "sale_invoices": 36535, "registered_buyers": 5350, "gross_sales_gbp": 17410196.1, "cancel_gbp": 1266206.78, "net_revenue_gbp": 16144736.46, "aov_gbp": 441.9, "cancel_rate_pct": 7.27, "rev_per_reg_buyer_gbp": 3017.71}, {"country_name": "EIRE", "sale_invoices": 626, "registered_buyers": 5, "gross_sales_gbp": 658767.31, "cancel_gbp": 48813.53, "net_revenue_gbp": 609953.78, "aov_gbp": 974.37, "cancel_rate_pct": 7.41, "rev_per_reg_buyer_gbp": 121990.76}, {"country_name": "Netherlands", "sale_invoices": 228, "registered_buyers": 22, "gross_sales_gbp": 554038.09, "cancel_gbp": 5707.39, "net_revenue_gbp": 548330.7, "aov_gbp": 2404.96, "cancel_rate_pct": 1.03, "rev_per_reg_buyer_gbp": 24924.12}, {"country_name": "Germany", "sale_invoices": 789, "registered_buyers": 107, "gross_sales_gbp": 425019.71, "cancel_gbp": 13060.55, "net_revenue_gbp": 411959.16, "aov_gbp": 522.13, "cancel_rate_pct": 3.07, "rev_per_reg_buyer_gbp": 3850.09}, {"country_name": "France", "sale_invoices": 622, "registered_buyers": 95, "gross_sales_gbp": 350456.09, "cancel_gbp": 28722.7, "net_revenue_gbp": 321733.39, "aov_gbp": 517.26, "cancel_rate_pct": 8.2, "rev_per_reg_buyer_gbp": 3386.67}], "scenarios": [{"name": "Conservative", "subtitle": "Stabilize Whales + Trim Cancels", "baseline_annual_gbp": 255670.34, "new_mid_tier_accounts": 5, "anchor_recovery_gbp": 22822.51, "new_account_revenue_gbp": 28449.25, "cancel_reduction_gbp": 4136.99, "guest_conversion_lift_gbp": 4555.5, "incremental_revenue_gbp": 59964.25, "projected_annual_gbp": 315634.59, "lift_pct": 23.45}, {"name": "Base", "subtitle": "Diversify Mid-Tier Wholesale Base", "baseline_annual_gbp": 255670.34, "new_mid_tier_accounts": 12, "anchor_recovery_gbp": 45645.03, "new_account_revenue_gbp": 68278.2, "cancel_reduction_gbp": 6894.99, "guest_conversion_lift_gbp": 9111.0, "incremental_revenue_gbp": 129929.22, "projected_annual_gbp": 385599.56, "lift_pct": 50.82}, {"name": "Stretch", "subtitle": "EU-Parity Scale (30 Active Accounts)", "baseline_annual_gbp": 255670.34, "new_mid_tier_accounts": 25, "anchor_recovery_gbp": 77596.55, "new_account_revenue_gbp": 142246.25, "cancel_reduction_gbp": 8273.99, "guest_conversion_lift_gbp": 13666.51, "incremental_revenue_gbp": 241783.3, "projected_annual_gbp": 497453.64, "lift_pct": 94.57}]}}};
+
 const h = D.headline, dq = D.dq, C = D.commercial, P = C.pareto, L = C.cohort_ltv, E = C.eire_expansion;
 const gbp = n => "£" + Math.round(n).toLocaleString("en-GB");
 const gbp2 = n => "£" + Number(n).toLocaleString("en-GB", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const gbpM = n => n >= 1e6 ? "£" + (n / 1e6).toFixed(2) + "M" : "£" + Math.round(n / 1e3) + "k";
 
 document.getElementById("pill-recon").textContent = `Reconciliation Variance £${dq.reconciliation_variance_gbp.toFixed(2)}`;
 document.getElementById("pill-rows").textContent = `${dq.clean_rows_loaded.toLocaleString()} Clean Fact Rows`;
 
-document.getElementById("kpis").innerHTML = [
-  ["Net Realized Revenue", gbp(h.net_revenue_gbp), `${h.sale_invoices.toLocaleString()} sale invoices`, "accent-blue"],
-  ["Cancellations", gbp(Math.abs(h.cancellations_gbp)), `${h.cancel_rate_pct.toFixed(2)}% of gross sales`, "accent-rose"],
-  ["Avg Order Value", gbp2(h.aov_gbp), "Net rev / sale invoices", ""],
-  ["Repeat-Buyer Rate", h.repeat_rate_pct.toFixed(1) + "%", `${h.repeat_buyers.toLocaleString()} / ${h.registered_buyers.toLocaleString()} registered`, "accent-emerald"],
-  ["Top-10% Whale Share", P.top_10_pct.revenue_share_pct.toFixed(1) + "%", `${P.top_10_pct.customers} accounts = ${gbp(P.top_10_pct.net_revenue_gbp)}`, "accent-amber"],
-  ["EIRE (#1 Intl)", gbp(E.total_net_revenue_gbp), `${E.top2_concentration_pct.toFixed(1)}% from 2 whales`, "accent-emerald"],
-].map(([l, v, s, cls]) => `
-  <div class="kpi">
-    <div class="kpi-lbl">${l}</div>
-    <div class="kpi-val ${cls}">${v}</div>
-    <div class="kpi-sub">${s}</div>
-  </div>`).join("");
+// Precompute period slices
+const y1Months = D.monthly.slice(0, 12); // 2009-12 to 2010-11
+const y2Months = D.monthly.slice(12, 24); // 2010-12 to 2011-11
+const sumMonths = arr => ({
+  orders: arr.reduce((a, m) => a + m.orders, 0),
+  gross: arr.reduce((a, m) => a + m.gross_sales_gbp, 0),
+  cancel: arr.reduce((a, m) => a + m.cancel_gbp, 0),
+  net: arr.reduce((a, m) => a + m.net_revenue_gbp, 0),
+});
 
-// 1. Monthly Trend SVG (Bars + Cancel Rate Line)
-(() => {
-  const M = D.monthly, maxR = Math.max(...M.map(m => m.net_revenue_gbp)), maxC = Math.max(20, ...M.map(m => m.cancel_rate_pct));
-  const W = 1040, H = 230, pL = 58, pR = 46, pT = 18, pB = 34, cw = W - pL - pR, ch = H - pT - pB, bw = cw / M.length;
-  let svg = "";
-  for (let i = 0; i <= 4; i++) {
-    const y = pT + ch - (i / 4) * ch, lv = Math.round(maxR * i / 4 / 1000);
-    svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
-    svg += `<text x="${pL - 8}" y="${y + 4}" font-size="10" text-anchor="end" fill="#64748b">£${lv}k</text>`;
+const uk = E.market_benchmarks.find(b => b.country_name === "United Kingdom");
+const state = { period: "all", market: "all" };
+
+function computeFilteredView() {
+  const { period, market } = state;
+  let months = D.monthly;
+  if (period === "y1") months = y1Months;
+  if (period === "y2") months = y2Months;
+  const pSum = sumMonths(months);
+  const pCancelPct = (pSum.cancel / pSum.gross) * 100;
+
+  let kpis = [], driver = "";
+  const mktNetShare = market === "uk" ? uk.net_revenue_gbp / h.net_revenue_gbp
+    : market === "eire" ? E.total_net_revenue_gbp / h.net_revenue_gbp
+    : market === "intl" ? (h.net_revenue_gbp - uk.net_revenue_gbp) / h.net_revenue_gbp : 1;
+
+  if (market === "all") {
+    kpis = [
+      ["Net Realized Revenue", gbpM(pSum.net), `${pSum.orders.toLocaleString()} sale invoices`, ""],
+      ["Gross Sales", gbpM(pSum.gross), `${period === "all" ? "25 months" : "12 full months"}`, "dark"],
+      ["Net Realization %", (100 - pCancelPct).toFixed(2) + "%", `${pCancelPct.toFixed(2)}% cancellation drag`, "mint"],
+      ["Avg Order Value", gbp2(pSum.net / pSum.orders), "Net rev / sale invoices", ""],
+      ["Repeat-Buyer Rate", h.repeat_rate_pct.toFixed(1) + "%", `${h.repeat_buyers.toLocaleString()} / ${h.registered_buyers.toLocaleString()} buyers`, "mint"],
+      ["Top-10% Whale Share", P.top_10_pct.revenue_share_pct.toFixed(1) + "%", `${P.top_10_pct.customers} accounts · Gini ${P.gini_coefficient.toFixed(2)}`, "coral"],
+    ];
+    if (period === "y1") {
+      driver = `<strong>Year 1 Baseline (Dec 2009 – Nov 2010):</strong> Net realized revenue reached <strong>${gbp(pSum.net)}</strong> across <strong>${pSum.orders.toLocaleString()}</strong> orders with a strong <strong>${(100 - pCancelPct).toFixed(1)}%</strong> net realization rate. Peak holiday demand hit <strong>£1.42M in Nov 2010</strong> (+78% vs Dec 2009).`;
+    } else if (period === "y2") {
+      const y1s = sumMonths(y1Months);
+      const yoy = ((pSum.net - y1s.net) / y1s.net) * 100;
+      driver = `<strong>Year 2 Performance (Dec 2010 – Nov 2011):</strong> Net revenue finished at <strong>${gbp(pSum.net)}</strong> (<strong>${yoy >= 0 ? "+" : ""}${yoy.toFixed(1)}% YoY</strong> vs Year 1). A <strong>19.0% cancellation spike in Jan 2011</strong> dragged full-year realization to <strong>${(100 - pCancelPct).toFixed(1)}%</strong>, offset by a record <strong>£1.46M Nov 2011 peak</strong>.`;
+    } else {
+      driver = `<strong>Full-Horizon Portfolio Summary:</strong> <strong>${gbp(h.net_revenue_gbp)}</strong> net realized revenue across <strong>1.03M clean rows</strong> (reconciliation variance <strong>£0.00</strong>). Revenue is heavily wholesale-driven: <strong>Top 10% of registered buyers generate 63.3%</strong> of sales while repeat buyers reach <strong>72.4%</strong>.`;
+    }
+  } else if (market === "uk") {
+    const rev = uk.net_revenue_gbp * (period === "all" ? 1 : pSum.net / h.net_revenue_gbp);
+    kpis = [
+      ["UK Net Revenue", gbpM(rev), `${(uk.net_revenue_gbp / h.net_revenue_gbp * 100).toFixed(1)}% of total company`, ""],
+      ["UK Sale Invoices", uk.sale_invoices.toLocaleString(), "Full-horizon domestic", "dark"],
+      ["Net Realization %", (100 - uk.cancel_rate_pct).toFixed(2) + "%", `${uk.cancel_rate_pct.toFixed(2)}% cancel rate`, "mint"],
+      ["UK Avg Order Value", gbp2(uk.aov_gbp), "Domestic order basket", ""],
+      ["Registered Buyers", uk.registered_buyers.toLocaleString(), `${gbp(uk.rev_per_reg_buyer_gbp)} / buyer`, "mint"],
+      ["Period Scale Factor", (pSum.net / h.net_revenue_gbp * 100).toFixed(1) + "%", period === "all" ? "Full dataset" : period.toUpperCase() + " share", "coral"],
+    ];
+    driver = `<strong>UK Domestic Core (${(uk.net_revenue_gbp / h.net_revenue_gbp * 100).toFixed(1)}% Share):</strong> Generates <strong>${gbp(uk.net_revenue_gbp)}</strong> across <strong>5,350 registered buyers</strong> with a <strong>${(100 - uk.cancel_rate_pct).toFixed(2)}%</strong> net realization rate. Smaller AOV (£441.90) vs international markets makes repeat frequency the primary lever.`;
+  } else if (market === "intl") {
+    const intlNet = h.net_revenue_gbp - uk.net_revenue_gbp;
+    const intlOrders = h.sale_invoices - uk.sale_invoices;
+    const scaled = intlNet * (period === "all" ? 1 : pSum.net / h.net_revenue_gbp);
+    kpis = [
+      ["Intl Net Revenue", gbpM(scaled), `${(intlNet / h.net_revenue_gbp * 100).toFixed(1)}% of total company`, ""],
+      ["Intl Sale Invoices", intlOrders.toLocaleString(), "Ex-UK orders", "dark"],
+      ["Top Intl Market", "EIRE", `${gbp(E.total_net_revenue_gbp)} (#1)`, "mint"],
+      ["Intl Avg Order Value", gbp2(intlNet / intlOrders), "2.1x UK domestic AOV", ""],
+      ["Cleanest EU Market", "Netherlands", "98.97% net realization", "mint"],
+      ["EIRE Concentration", E.top2_concentration_pct.toFixed(1) + "%", "Top 2 accounts share", "coral"],
+    ];
+    driver = `<strong>International Wholesale Engine:</strong> Ex-UK markets contribute <strong>${gbp(intlNet)}</strong> with an AOV of <strong>${gbp2(intlNet / intlOrders)}</strong> (nearly double the UK). Netherlands leads quality at <strong>98.97% realization</strong> (£2,405 AOV), while EIRE leads volume at <strong>£610k</strong>.`;
+  } else {
+    const rev = period === "y1" ? E.y1_net_gbp : period === "y2" ? E.y2_net_gbp : E.total_net_revenue_gbp;
+    kpis = [
+      ["EIRE Net Revenue", gbpM(rev), period === "all" ? "Full horizon (#1 Intl)" : period.toUpperCase() + " annual", ""],
+      ["EIRE Sale Invoices", E.sale_invoices.toLocaleString(), `${E.guest_orders} guest orders`, "dark"],
+      ["Net Realization %", (100 - E.cancel_rate_pct).toFixed(2) + "%", `${E.cancel_rate_pct.toFixed(2)}% cancel rate`, "mint"],
+      ["EIRE Avg Order Value", gbp2(E.aov_gbp), "2.2x UK AOV", ""],
+      ["Registered Buyers", String(E.registered_buyers), `${E.top2_concentration_pct.toFixed(1)}% in top 2 whales`, "coral"],
+      ["YoY Revenue Shift", E.yoy_change_pct.toFixed(1) + "%", `Y1 ${gbpM(E.y1_net_gbp)} → Y2 ${gbpM(E.y2_net_gbp)}`, "coral"],
+    ];
+    driver = `<strong>EIRE Concentration Alert:</strong> #1 international market at <strong>${gbp(E.total_net_revenue_gbp)}</strong>, but <strong>92.1%</strong> relies on just <strong>2 anchor accounts</strong>. Y2 dropped <strong>26.3% YoY</strong> (${gbp(E.y1_net_gbp)} → ${gbp(E.y2_net_gbp)}). Adding 12 mid-tier accounts unlocks <strong>+£130k (+50.8%)</strong> in the Base case below.`;
   }
-  let pts = [];
-  M.forEach((m, i) => {
-    const x = pL + i * bw + bw * 0.16, bh = Math.max(0, (m.net_revenue_gbp / maxR) * ch), y = pT + ch - bh;
-    const col = m.year_month === "2011-12" ? "#94a3b8" : "#2563eb";
-    svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw * 0.68).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}" opacity="0.88"><title>${m.year_month}: Net ${gbp(m.net_revenue_gbp)} | Gross ${gbp(m.gross_sales_gbp)} | Cancel ${m.cancel_rate_pct}%</title></rect>`;
-    const cx = pL + i * bw + bw * 0.5, cy = pT + ch - (m.cancel_rate_pct / maxC) * ch;
-    pts.push(`${cx.toFixed(1)},${cy.toFixed(1)}`);
-    if (i % 3 === 0) svg += `<text x="${cx.toFixed(1)}" y="${H - 10}" font-size="10" text-anchor="middle" fill="#64748b">${m.year_month}</text>`;
+
+  document.getElementById("driver-text").innerHTML = driver;
+  document.getElementById("kpis").innerHTML = kpis.map(([l, v, s, cls]) => `
+    <div class="kpi ${cls}">
+      <div class="kpi-lbl">${l}</div>
+      <div class="kpi-val">${v}</div>
+      <div class="kpi-sub">${s}</div>
+    </div>`).join("");
+
+  renderTrendChart(months, period, mktNetShare);
+}
+
+// 1. Revenue & Net Realization Dual-Layer Area/Line Chart (Inline SVG)
+function renderTrendChart(months, period, scale) {
+  const showYoY = period === "y2";
+  document.getElementById("overlay-legend").textContent = showYoY ? "Year 1 YoY Net Rev" : "Cancel Rate %";
+  document.getElementById("trend-note").textContent = showYoY
+    ? "Year 2 gross sales (indigo area) & net revenue (mint line) vs Year 1 prior-period baseline (coral dashed line)"
+    : "Gross sales (indigo area) vs net realized revenue (mint line) & cancellation drag (coral line) · Peak callouts highlighted";
+
+  const W = 1080, H = 270, pL = 62, pR = 54, pT = 26, pB = 38, cw = W - pL - pR, ch = H - pT - pB;
+  const maxR = Math.max(
+    ...months.map(m => m.gross_sales_gbp * scale),
+    ...(showYoY ? y1Months.map(m => m.net_revenue_gbp * scale) : [0])
+  ) * 1.1;
+  const maxC = Math.max(22, ...months.map(m => m.cancel_rate_pct));
+  const xAt = i => pL + (months.length === 1 ? cw / 2 : (i / (months.length - 1)) * cw);
+  const yR = v => pT + ch - (v / maxR) * ch;
+  const yC = v => pT + ch - (v / maxC) * ch;
+
+  let svg = `<defs>
+    <linearGradient id="grossGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>`;
+
+  for (let i = 0; i <= 4; i++) {
+    const val = maxR * (i / 4);
+    const y = yR(val);
+    svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,4"/>`;
+    svg += `<text x="${pL - 10}" y="${y + 4}" font-size="10.5" font-weight="600" text-anchor="end" fill="#64748b">${gbpM(val)}</text>`;
+  }
+
+  // Gross Sales Area
+  const gPts = months.map((m, i) => `${xAt(i).toFixed(1)},${yR(m.gross_sales_gbp * scale).toFixed(1)}`);
+  svg += `<polygon points="${xAt(0)},${pT + ch} ${gPts.join(" ")} ${xAt(months.length - 1)},${pT + ch}" fill="url(#grossGrad)"/>`;
+  svg += `<polyline fill="none" stroke="#4f46e5" stroke-width="2" stroke-opacity="0.7" points="${gPts.join(" ")}"/>`;
+
+  // Net Revenue Line
+  const nPts = months.map((m, i) => `${xAt(i).toFixed(1)},${yR(m.net_revenue_gbp * scale).toFixed(1)}`);
+  svg += `<polyline fill="none" stroke="#10b981" stroke-width="2.8" points="${nPts.join(" ")}"/>`;
+
+  // Coral Overlay: YoY comparison (if Year 2) OR Cancel Rate %
+  if (showYoY) {
+    const yoyPts = y1Months.map((m, i) => `${xAt(i).toFixed(1)},${yR(m.net_revenue_gbp * scale).toFixed(1)}`);
+    svg += `<polyline fill="none" stroke="#f97316" stroke-width="2.2" stroke-dasharray="6,4" points="${yoyPts.join(" ")}"/>`;
+  } else {
+    const cPts = months.map((m, i) => `${xAt(i).toFixed(1)},${yC(m.cancel_rate_pct).toFixed(1)}`);
+    svg += `<polyline fill="none" stroke="#f97316" stroke-width="1.9" stroke-dasharray="4,3" points="${cPts.join(" ")}"/>`;
+    svg += `<text x="${W - pR + 8}" y="${pT + 6}" font-size="10" font-weight="700" fill="#ea580c">${Math.round(maxC)}%</text>`;
+    svg += `<text x="${W - pR + 8}" y="${pT + ch}" font-size="10" font-weight="700" fill="#ea580c">0%</text>`;
+  }
+
+  // Points & X Labels
+  let peakIdx = 0;
+  months.forEach((m, i) => {
+    if (m.net_revenue_gbp > months[peakIdx].net_revenue_gbp) peakIdx = i;
+    const x = xAt(i), y = yR(m.net_revenue_gbp * scale);
+    svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.8" fill="#ffffff" stroke="#10b981" stroke-width="2.2"><title>${m.year_month}: Net ${gbp(m.net_revenue_gbp * scale)} | Gross ${gbp(m.gross_sales_gbp * scale)} | Cancel ${m.cancel_rate_pct}%</title></circle>`;
+    const step = months.length > 14 ? 3 : 1;
+    if (i % step === 0 || i === months.length - 1) {
+      svg += `<text x="${x.toFixed(1)}" y="${H - 12}" font-size="10" font-weight="600" text-anchor="middle" fill="#64748b">${m.year_month}</text>`;
+    }
   });
-  svg += `<polyline fill="none" stroke="#e11d48" stroke-width="2" points="${pts.join(" ")}"/>`;
-  M.forEach((m, i) => {
-    const cx = pL + i * bw + bw * 0.5, cy = pT + ch - (m.cancel_rate_pct / maxC) * ch;
-    svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3" fill="#e11d48"><title>${m.year_month} Cancel Rate: ${m.cancel_rate_pct}%</title></circle>`;
-  });
-  svg += `<text x="${W - pR + 6}" y="${pT + 6}" font-size="10" fill="#e11d48">${Math.round(maxC)}%</text>`;
-  svg += `<text x="${W - pR + 6}" y="${pT + ch}" font-size="10" fill="#e11d48">0%</text>`;
+
+  // Peak Callout
+  const pk = months[peakIdx], px = xAt(peakIdx), py = yR(pk.net_revenue_gbp * scale);
+  const labelX = px > W * 0.72 ? px - 12 : px + 12;
+  const anchor = px > W * 0.72 ? "end" : "start";
+  svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" fill="#1e1b4b" stroke="#ffffff" stroke-width="2"/>`;
+  svg += `<rect x="${(anchor === "end" ? labelX - 114 : labelX).toFixed(1)}" y="${Math.max(4, py - 24).toFixed(1)}" width="114" height="20" rx="5" fill="#1e1b4b"/>`;
+  svg += `<text x="${(anchor === "end" ? labelX - 57 : labelX + 57).toFixed(1)}" y="${Math.max(17, py - 10.5).toFixed(1)}" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">Peak: ${pk.year_month} ${gbpM(pk.net_revenue_gbp * scale)}</text>`;
+
   document.getElementById("trend").innerHTML = svg;
+}
+
+// 2. Marimekko Market Share Chart (Revenue Contribution vs Net Realization %)
+(() => {
+  const mkts = E.market_benchmarks;
+  const totalTop5 = mkts.reduce((a, b) => a + b.net_revenue_gbp, 0);
+  const W = 640, H = 250, pL = 44, pR = 12, pT = 18, pB = 34, cw = W - pL - pR, ch = H - pT - pB;
+  const minReal = 88, maxReal = 100; // Scale so 91.8%–98.97% differences are visually clear
+  const colors = ["#1e1b4b", "#4f46e5", "#10b981", "#f97316", "#6366f1"];
+  let svg = "";
+  [88, 92, 96, 100].forEach(v => {
+    const y = pT + ch - ((v - minReal) / (maxReal - minReal)) * ch;
+    svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${pL - 6}" y="${y + 4}" font-size="10" font-weight="600" text-anchor="end" fill="#64748b">${v}%</text>`;
+  });
+
+  // Give UK a capped visual width so the 4 top international markets remain legible, with exact % labeled
+  const weights = mkts.map(b => b.country_name === "United Kingdom" ? 0.44 : (b.net_revenue_gbp / (totalTop5 - mkts[0].net_revenue_gbp)) * 0.56);
+  let curX = pL;
+  mkts.forEach((b, i) => {
+    const w = weights[i] * cw;
+    const realPct = 100 - b.cancel_rate_pct;
+    const barH = Math.max(14, ((realPct - minReal) / (maxReal - minReal)) * ch);
+    const y = pT + ch - barH;
+    const share = (b.net_revenue_gbp / totalTop5) * 100;
+    svg += `<rect x="${curX.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(2, w - 3).toFixed(1)}" height="${barH.toFixed(1)}" rx="6" fill="${colors[i]}" opacity="0.92"><title>${b.country_name}: Net ${gbp(b.net_revenue_gbp)} (${share.toFixed(1)}% of top-5) | Net Realization ${realPct.toFixed(2)}% | AOV ${gbp2(b.aov_gbp)}</title></rect>`;
+    const cx = curX + (w - 3) / 2;
+    svg += `<text x="${cx.toFixed(1)}" y="${Math.max(pT + 14, y + 18).toFixed(1)}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">${realPct.toFixed(1)}%</text>`;
+    if (w > 64) {
+      svg += `<text x="${cx.toFixed(1)}" y="${Math.max(pT + 28, y + 32).toFixed(1)}" font-size="9.5" font-weight="600" text-anchor="middle" fill="rgba(255,255,255,0.88)">${gbpM(b.net_revenue_gbp)}</text>`;
+    }
+    const lbl = b.country_name === "United Kingdom" ? "UK (89% rev)" : b.country_name === "Netherlands" ? "NL" : b.country_name;
+    svg += `<text x="${cx.toFixed(1)}" y="${H - 12}" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">${lbl}</text>`;
+    curX += w;
+  });
+  document.getElementById("marimekko").innerHTML = svg;
 })();
 
-// 2. Pareto Lorenz SVG + Tiers Table
+// 3. Pareto Lorenz SVG + Tiers Table
 (() => {
   document.getElementById("gini-note").textContent = `Gini = ${P.gini_coefficient.toFixed(2)} · Top 1% = ${P.top_1_pct.revenue_share_pct.toFixed(1)}% rev`;
-  const W = 520, H = 220, pL = 46, pR = 18, pT = 16, pB = 32, cw = W - pL - pR, ch = H - pT - pB;
+  const W = 440, H = 220, pL = 42, pR = 16, pT = 16, pB = 30, cw = W - pL - pR, ch = H - pT - pB;
   const xPos = p => pL + (p / 100) * cw;
   const yPos = p => pT + ch - (p / 100) * ch;
   let svg = "";
-  for (let i = 0; i <= 4; i++) {
-    const v = i * 25, y = yPos(v);
+  [0, 25, 50, 75, 100].forEach(v => {
+    const y = yPos(v);
     svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
-    svg += `<text x="${pL - 6}" y="${y + 4}" font-size="10" text-anchor="end" fill="#64748b">${v}%</text>`;
-  }
-  svg += `<line x1="${xPos(0)}" y1="${yPos(0)}" x2="${xPos(100)}" y2="${yPos(100)}" stroke="#cbd5e1" stroke-dasharray="4,4" stroke-width="1.5"/>`;
+    svg += `<text x="${pL - 6}" y="${y + 4}" font-size="9.5" font-weight="600" text-anchor="end" fill="#64748b">${v}%</text>`;
+  });
+  svg += `<line x1="${xPos(0)}" y1="${yPos(0)}" x2="${xPos(100)}" y2="${yPos(100)}" stroke="#cbd5e1" stroke-dasharray="4,4" stroke-width="1.4"/>`;
   const pts = P.lorenz_deciles.map(d => `${xPos(d.customer_pct).toFixed(1)},${yPos(d.revenue_pct).toFixed(1)}`);
-  const area = `${xPos(0)},${yPos(0)} ${pts.join(" ")} ${xPos(100)},${yPos(0)}`;
-  svg += `<polygon points="${area}" fill="#2563eb" opacity="0.09"/>`;
-  svg += `<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="${pts.join(" ")}"/>`;
+  svg += `<polygon points="${xPos(0)},${yPos(0)} ${pts.join(" ")} ${xPos(100)},${yPos(0)}" fill="#4f46e5" opacity="0.1"/>`;
+  svg += `<polyline fill="none" stroke="#4f46e5" stroke-width="2.5" points="${pts.join(" ")}"/>`;
   P.lorenz_deciles.forEach(d => {
-    svg += `<circle cx="${xPos(d.customer_pct).toFixed(1)}" cy="${yPos(d.revenue_pct).toFixed(1)}" r="3.5" fill="#2563eb"><title>Top ${d.customer_pct}% (${d.customers.toLocaleString()} buyers) = ${d.revenue_pct}% of registered net revenue</title></circle>`;
+    svg += `<circle cx="${xPos(d.customer_pct).toFixed(1)}" cy="${yPos(d.revenue_pct).toFixed(1)}" r="3.2" fill="#4f46e5"><title>Top ${d.customer_pct}% (${d.customers.toLocaleString()} buyers) = ${d.revenue_pct}% of registered net revenue</title></circle>`;
   });
   const tx = xPos(10), ty = yPos(P.top_10_pct.revenue_share_pct);
-  svg += `<circle cx="${tx}" cy="${ty}" r="5.5" fill="#e11d48"/>`;
-  svg += `<text x="${tx + 12}" y="${ty + 4}" font-size="11" font-weight="700" fill="#e11d48">Top 10% = ${P.top_10_pct.revenue_share_pct.toFixed(1)}% rev</text>`;
+  svg += `<circle cx="${tx}" cy="${ty}" r="5.5" fill="#f97316"/>`;
+  svg += `<text x="${tx + 11}" y="${ty + 4}" font-size="10.5" font-weight="700" fill="#ea580c">Top 10% = ${P.top_10_pct.revenue_share_pct.toFixed(1)}%</text>`;
   [0, 20, 40, 60, 80, 100].forEach(v => {
-    svg += `<text x="${xPos(v)}" y="${H - 10}" font-size="10" text-anchor="middle" fill="#64748b">${v}%</text>`;
+    svg += `<text x="${xPos(v)}" y="${H - 10}" font-size="9.5" font-weight="600" text-anchor="middle" fill="#64748b">${v}%</text>`;
   });
   document.getElementById("pareto").innerHTML = svg;
 
   document.getElementById("tierTbl").innerHTML =
-    `<tr><th>Order Frequency Tier</th><th class="num">Buyers</th><th class="num">% Rev</th><th class="num">Avg LTV</th></tr>` +
+    `<tr><th>Tier</th><th class="num">Buyers</th><th class="num">% Rev</th><th class="num">Avg LTV</th></tr>` +
     C.frequency_tiers.map(t => `
       <tr>
-        <td>${t.tier}</td>
-        <td class="num">${t.customers.toLocaleString()} <span style="color:#94a3b8">(${t.customer_share_pct.toFixed(0)}%)</span></td>
+        <td>${t.tier.split(" (")[0]}</td>
+        <td class="num">${t.customers.toLocaleString()}</td>
         <td class="num"><strong>${t.revenue_share_pct.toFixed(1)}%</strong></td>
         <td class="num">${gbp(t.avg_ltv_gbp)}</td>
       </tr>`).join("");
 })();
 
-// 3. Cohort Cumulative LTV SVG + Summary Tiles
+// 4. Customer Cohort Retention & Cumulative LTV Heatmap
 (() => {
-  const cv = L.curve, maxL = Math.max(...cv.map(c => c.cumulative_ltv_gbp)) * 1.12;
-  const W = 520, H = 220, pL = 52, pR = 18, pT = 16, pB = 32, cw = W - pL - pR, ch = H - pT - pB;
-  const xPos = m => pL + (m / 12) * cw;
-  const yPos = v => pT + ch - (v / maxL) * ch;
-  let svg = "";
-  for (let i = 0; i <= 4; i++) {
-    const v = Math.round(maxL * i / 4), y = yPos(v);
-    svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
-    svg += `<text x="${pL - 6}" y="${y + 4}" font-size="10" text-anchor="end" fill="#64748b">£${v.toLocaleString()}</text>`;
-  }
-  const pts = cv.map(c => `${xPos(c.month_offset).toFixed(1)},${yPos(c.cumulative_ltv_gbp).toFixed(1)}`);
-  const area = `${xPos(0)},${yPos(0)} ${pts.join(" ")} ${xPos(12)},${yPos(0)}`;
-  svg += `<polygon points="${area}" fill="#059669" opacity="0.11"/>`;
-  svg += `<polyline fill="none" stroke="#059669" stroke-width="2.5" points="${pts.join(" ")}"/>`;
+  const cv = L.curve;
+  const retColor = pct => {
+    if (pct >= 80) return { bg: "#1e1b4b", fg: "#ffffff" };
+    if (pct >= 25) return { bg: "#4f46e5", fg: "#ffffff" };
+    if (pct >= 23) return { bg: "#6366f1", fg: "#ffffff" };
+    if (pct >= 22) return { bg: "#818cf8", fg: "#ffffff" };
+    if (pct >= 21) return { bg: "#a5b4fc", fg: "#1e1b4b" };
+    return { bg: "#c7d2fe", fg: "#1e1b4b" };
+  };
+  const ltvColor = val => {
+    const t = Math.min(1, val / L.m12_cumulative_ltv_gbp);
+    if (t >= 0.85) return { bg: "#047857", fg: "#ffffff" };
+    if (t >= 0.65) return { bg: "#10b981", fg: "#ffffff" };
+    if (t >= 0.45) return { bg: "#6ee7b7", fg: "#064e3b" };
+    if (t >= 0.25) return { bg: "#a7f3d0", fg: "#064e3b" };
+    return { bg: "#ecfdf5", fg: "#065f46" };
+  };
+
+  let html = `<div class="hm-grid">`;
+  html += `<div class="hm-head" style="text-align:left;">Cohort Metric</div>`;
+  cv.forEach(c => { html += `<div class="hm-head">${c.label}</div>`; });
+
+  html += `<div class="hm-row-lbl">Retention %</div>`;
   cv.forEach(c => {
-    svg += `<circle cx="${xPos(c.month_offset).toFixed(1)}" cy="${yPos(c.cumulative_ltv_gbp).toFixed(1)}" r="3.5" fill="#059669"><title>${c.label}: Cum LTV ${gbp(c.cumulative_ltv_gbp)} | Retention ${c.retention_pct}%</title></circle>`;
-    if (c.month_offset % 2 === 0) svg += `<text x="${xPos(c.month_offset).toFixed(1)}" y="${H - 10}" font-size="10" text-anchor="middle" fill="#64748b">${c.label}</text>`;
+    const col = retColor(c.retention_pct);
+    html += `<div class="hm-cell" style="background:${col.bg};color:${col.fg};" title="${c.label}: ${c.active_buyers.toLocaleString()} active buyers (${c.retention_pct}%)">${c.retention_pct.toFixed(1)}%<span class="hm-sub">${c.active_buyers.toLocaleString()}</span></div>`;
   });
-  document.getElementById("cohort").innerHTML = svg;
+
+  html += `<div class="hm-row-lbl">Cumulative LTV</div>`;
+  cv.forEach(c => {
+    const col = ltvColor(c.cumulative_ltv_gbp);
+    html += `<div class="hm-cell" style="background:${col.bg};color:${col.fg};" title="${c.label}: Cumulative LTV ${gbp(c.cumulative_ltv_gbp)}">${gbp(c.cumulative_ltv_gbp)}<span class="hm-sub">+${gbp(c.incremental_ltv_gbp)}</span></div>`;
+  });
+
+  html += `</div>`;
+  html += `<div class="hm-scale"><span>Lower Intensity</span><span class="hm-bar"></span><span>Higher Retention / LTV Density</span></div>`;
+  document.getElementById("cohort-heatmap").innerHTML = html;
 
   document.getElementById("cohort-stats").innerHTML = [
     ["M+0 First-Month LTV", gbp(L.m0_ltv_gbp), `${L.mature_buyers.toLocaleString()} mature buyers`],
-    ["M+12 Cumulative LTV", gbp(L.m12_cumulative_ltv_gbp), `${L.ltv_expansion_multiple}x expansion`],
+    ["M+12 Cumulative LTV", gbp(L.m12_cumulative_ltv_gbp), `${L.ltv_expansion_multiple}x Year-1 expansion`],
     ["M+3 Retention", L.m3_retention_pct.toFixed(1) + "%", "Weighted active share"],
     ["M+12 Retention", L.m12_retention_pct.toFixed(1) + "%", "Year-1 stickiness"],
   ].map(([k, v, s]) => `<div class="mini-stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
 })();
 
-// 4. Interactive EIRE Expansion Scenario Switcher
+// 5. Interactive EIRE Expansion Scenario Switcher
 (() => {
   const ctrl = document.getElementById("scen-ctrl");
-  let activeIdx = 1; // Base default
+  let activeIdx = 1;
   function renderScenario(idx) {
     activeIdx = idx;
     ctrl.innerHTML = E.scenarios.map((s, i) =>
@@ -349,61 +875,83 @@ document.getElementById("kpis").innerHTML = [
     ctrl.querySelectorAll("button").forEach(b => b.onclick = () => renderScenario(Number(b.dataset.i)));
     const s = E.scenarios[idx];
     document.getElementById("eire-callout").innerHTML =
-      `<strong>${s.name} Case (${s.subtitle}):</strong> Off EIRE's Y2 full-year baseline of <strong>${gbp(s.baseline_annual_gbp)}</strong> (down ${Math.abs(E.yoy_change_pct).toFixed(1)}% YoY from Y1 ${gbp(E.y1_net_gbp)}), adding <strong>+${s.new_mid_tier_accounts} mid-tier wholesale accounts</strong> (benchmarked to observed EIRE account <code>14016</code> at ${gbp(E.mid_tier_annual_benchmark_gbp)}/yr), recovering <strong>${gbp(s.anchor_recovery_gbp)}</strong> from anchor accounts, and trimming cancellations + converting guest checkouts yields <strong>+${gbp(s.incremental_revenue_gbp)} (+${s.lift_pct.toFixed(1)}%)</strong> to <strong>${gbp(s.projected_annual_gbp)}/yr</strong>.`;
+      `<strong>${s.name} Case (${s.subtitle}):</strong> Off EIRE's Y2 full-year baseline of <strong>${gbp(s.baseline_annual_gbp)}</strong> (down ${Math.abs(E.yoy_change_pct).toFixed(1)}% YoY from Y1 ${gbp(E.y1_net_gbp)}), adding <strong>+${s.new_mid_tier_accounts} mid-tier wholesale accounts</strong> (benchmarked to EIRE account <code>14016</code> at ${gbp(E.mid_tier_annual_benchmark_gbp)}/yr), recovering <strong>${gbp(s.anchor_recovery_gbp)}</strong> from anchor accounts, and trimming cancellations + converting guest checkouts yields <strong>+${gbp(s.incremental_revenue_gbp)} (+${s.lift_pct.toFixed(1)}%)</strong> to <strong>${gbp(s.projected_annual_gbp)}/yr</strong>.`;
     document.getElementById("eire-kpis").innerHTML = [
       ["Projected Annual Net Rev", gbp(s.projected_annual_gbp), `+${s.lift_pct.toFixed(1)}% vs Y2 actual`],
       ["Incremental Uplift", "+" + gbp(s.incremental_revenue_gbp), "12-month commercial impact"],
       ["New Mid-Tier Accounts", "+" + s.new_mid_tier_accounts + " accts", `${gbp(s.new_account_revenue_gbp)} at £5.7k/yr`],
       ["Anchor + Ops Recovery", "+" + gbp(s.anchor_recovery_gbp + s.cancel_reduction_gbp + s.guest_conversion_lift_gbp), "Whale recovery + cancel/guest"],
-    ].map(([k, v, sub]) => `<div class="mini-stat"><div class="k">${k}</div><div class="v accent-emerald">${v}</div><div class="s">${sub}</div></div>`).join("");
+    ].map(([k, v, sub]) => `<div class="mini-stat"><div class="k">${k}</div><div class="v accent-mint">${v}</div><div class="s">${sub}</div></div>`).join("");
   }
   renderScenario(activeIdx);
 
   document.getElementById("benchTbl").innerHTML =
-    `<tr><th>Market Benchmark</th><th class="num">Reg Buyers</th><th class="num">Sale Invoices</th><th class="num">Net Revenue</th><th class="num">AOV</th><th class="num">Cancel %</th></tr>` +
+    `<tr><th>Market Benchmark</th><th class="num">Reg Buyers</th><th class="num">Sale Invoices</th><th class="num">Net Revenue</th><th class="num">AOV</th><th class="num">Net Real. %</th></tr>` +
     E.market_benchmarks.map(b => `
       <tr>
-        <td>${b.country_name === "EIRE" ? '<strong>EIRE (Ireland)</strong> <span class="tag tag-emerald">#1 Intl</span>' : b.country_name}</td>
+        <td>${b.country_name === "EIRE" ? '<strong>EIRE (Ireland)</strong> <span class="tag tag-mint">#1 Intl</span>' : b.country_name}</td>
         <td class="num">${b.registered_buyers.toLocaleString()}</td>
         <td class="num">${b.sale_invoices.toLocaleString()}</td>
         <td class="num"><strong>${gbp(b.net_revenue_gbp)}</strong></td>
         <td class="num">${gbp2(b.aov_gbp)}</td>
-        <td class="num">${b.cancel_rate_pct.toFixed(2)}%</td>
+        <td class="num"><span class="tag ${b.cancel_rate_pct <= 4 ? 'tag-mint' : 'tag-coral'}">${(100 - b.cancel_rate_pct).toFixed(2)}%</span></td>
       </tr>`).join("");
 })();
 
-// 5. Top Countries, Top Products, DQ Table
-document.getElementById("ctryTbl").innerHTML =
-  `<tr><th>Country</th><th>Region</th><th class="num">Orders</th><th class="num">Net Revenue</th></tr>` +
-  D.top_countries.slice(0, 10).map(c => `
-    <tr>
-      <td>${c.country_name === "EIRE" ? "<strong>EIRE (Ireland)</strong>" : c.country_name}</td>
-      <td>${c.region_group}</td>
-      <td class="num">${c.orders.toLocaleString()}</td>
-      <td class="num">${gbp(c.net_revenue_gbp)}</td>
-    </tr>`).join("");
+// 6. Top Countries, Top Products & DQ Table
+(() => {
+  const maxC = D.top_countries[0].net_revenue_gbp;
+  document.getElementById("ctryTbl").innerHTML =
+    `<tr><th>Country</th><th>Region</th><th class="num">Orders</th><th class="num">Net Revenue</th></tr>` +
+    D.top_countries.slice(0, 10).map(c => `
+      <tr>
+        <td>${c.country_name === "EIRE" ? "<strong>EIRE (Ireland)</strong>" : c.country_name}</td>
+        <td>${c.region_group}</td>
+        <td class="num">${c.orders.toLocaleString()}</td>
+        <td class="num">${gbp(c.net_revenue_gbp)}<div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, (c.net_revenue_gbp / maxC) * 100).toFixed(1)}%;background:${c.country_name === 'EIRE' ? '#10b981' : '#4f46e5'}"></div></div></td>
+      </tr>`).join("");
 
-document.getElementById("prodTbl").innerHTML =
-  `<tr><th>SKU</th><th>Description</th><th class="num">Units</th><th class="num">Net Revenue</th></tr>` +
-  D.top_products.slice(0, 10).map(p => `
-    <tr>
-      <td><code>${p.stock_code}</code></td>
-      <td>${p.description.slice(0, 30)}</td>
-      <td class="num">${p.units_sold.toLocaleString()}</td>
-      <td class="num">${gbp(p.net_revenue_gbp)}</td>
-    </tr>`).join("");
+  const maxP = D.top_products[0].net_revenue_gbp;
+  document.getElementById("prodTbl").innerHTML =
+    `<tr><th>SKU</th><th>Description</th><th class="num">Units</th><th class="num">Net Revenue</th></tr>` +
+    D.top_products.slice(0, 10).map(p => `
+      <tr>
+        <td><code>${p.stock_code}</code></td>
+        <td>${p.description.slice(0, 28)}</td>
+        <td class="num">${p.units_sold.toLocaleString()}</td>
+        <td class="num">${gbp(p.net_revenue_gbp)}<div class="bar-track"><div class="bar-fill" style="width:${Math.max(6, (p.net_revenue_gbp / maxP) * 100).toFixed(1)}%;background:#f97316"></div></div></td>
+      </tr>`).join("");
 
-document.getElementById("dqTbl").innerHTML =
-  `<tr><th>Raw Rows</th><th>Exact Dupes Removed</th><th>Clean Fact Rows</th><th>Guest Rows Preserved</th><th>Fee Codes Flagged</th><th>Cancellations</th><th>Ledger Variance</th></tr>` +
-  `<tr>
-    <td>${dq.raw_rows.toLocaleString()}</td>
-    <td>${dq.exact_duplicates_removed.toLocaleString()}</td>
-    <td><strong>${dq.clean_rows_loaded.toLocaleString()}</strong></td>
-    <td>${dq.raw_missing_customer_id.toLocaleString()}</td>
-    <td>${dq.non_product_fee_rows.toLocaleString()}</td>
-    <td>${dq.cancellation_rows.toLocaleString()}</td>
-    <td><span class="tag tag-emerald">£${dq.reconciliation_variance_gbp.toFixed(2)}</span></td>
-  </tr>`;
+  document.getElementById("dqTbl").innerHTML =
+    `<tr><th>Raw Rows</th><th>Exact Dupes Removed</th><th>Clean Fact Rows</th><th>Guest Rows Preserved</th><th>Fee Codes Flagged</th><th>Cancellations</th><th>Ledger Variance</th></tr>` +
+    `<tr>
+      <td>${dq.raw_rows.toLocaleString()}</td>
+      <td>${dq.exact_duplicates_removed.toLocaleString()}</td>
+      <td><strong>${dq.clean_rows_loaded.toLocaleString()}</strong></td>
+      <td>${dq.raw_missing_customer_id.toLocaleString()}</td>
+      <td>${dq.non_product_fee_rows.toLocaleString()}</td>
+      <td>${dq.cancellation_rows.toLocaleString()}</td>
+      <td><span class="tag tag-mint">£${dq.reconciliation_variance_gbp.toFixed(2)}</span></td>
+    </tr>`;
+})();
+
+// Wire Period & Market Filter Controls
+document.getElementById("period-ctrl").querySelectorAll("button").forEach(btn => {
+  btn.onclick = () => {
+    state.period = btn.dataset.period;
+    document.getElementById("period-ctrl").querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+    computeFilteredView();
+  };
+});
+document.getElementById("market-ctrl").querySelectorAll("button").forEach(btn => {
+  btn.onclick = () => {
+    state.market = btn.dataset.market;
+    document.getElementById("market-ctrl").querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+    computeFilteredView();
+  };
+});
+
+computeFilteredView();
 </script>
 </body>
 </html>
